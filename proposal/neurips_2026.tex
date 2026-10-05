@@ -1,0 +1,142 @@
+\documentclass{article}
+
+% Numeric citations
+\PassOptionsToPackage{numbers, compress}{natbib}
+
+% Default option = submission format (author names are hidden by the style).
+\usepackage{neurips_2026}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{microtype}
+\usepackage{xcolor}
+
+% RED = still to be filled in or replaced before submitting.
+% \todo{...}: information only your team has (names, student numbers, trial-run numbers).
+% \est{...}: an estimate that must be replaced with a measured value from the trial run.
+\newcommand{\todo}[1]{{\color{red}\textbf{[#1]}}}
+\newcommand{\est}[1]{{\color{red}#1}}
+
+\title{Tool Selection at Scale: Is the Accuracy Drop a Retrieval or a Reasoning Problem?}
+
+% The default style prints "Anonymous Author(s)"; names and student numbers are in Section 1.
+\author{%
+  Ala'A Ahmad Alsatari \\ University of Ottawa \\ \texttt{aalsa068@uottawa.ca} \And
+  Sharan Rohit Raj Natarajan \\ University of Ottawa \\ \texttt{snata010@uottawa.ca} \And
+  Leo Da Cunha Fonseca \\ University of Ottawa \\ \texttt{ldacu089@uottawa.ca}
+}
+
+\begin{document}
+
+\maketitle
+
+\section{Team and category}
+\textbf{Team:} Ala'A Ahmad Alsatari (student no.\ \todo{number}), Sharan Rohit Raj Natarajan (\todo{number}), Leo Da Cunha Fonseca (\todo{number}).
+\textbf{Category:} Benchmark (course topic 21).
+
+\section{Claim}
+\emph{We claim that the drop in tool-selection accuracy as the tool list grows from 5 to 50 is driven more by how similar the distractor tools are than by how many there are, and we will show it by measuring the tool-selection accuracy of Qwen2.5-3B (confirmed on Qwen2.5-7B), with random vs.\ same-domain distractors and three schema formats, against a retriever-filtered top-5 condition, on MetaTool.}
+
+\section{Problem and why it matters}
+A language model that uses tools must pick the right one from a list given with the user's request. Accuracy is expected to fall as the list grows, so the drop alone is not interesting; the question is \emph{why}. Either the list is too long and the model loses track of it (a \emph{retrieval} failure: ``I cannot find the tool I need''), or the model finds the right area and confuses similar tools, for example choosing \texttt{search\_flights} when the request needs \texttt{book\_flight} (a \emph{reasoning} failure).
+
+The answer decides the fix. If similarity dominates, better tool descriptions help; if the number of tools dominates, a retriever should pass the model only a few tools. Either outcome is informative. We also control two things many tool benchmarks leave free, the schema format and the prompt length: comparing name-only with name-plus-description schemas tests whether detail helps the model \emph{find} a tool or \emph{distinguish} between tools.
+
+\section{Related work}
+\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\topsep}{2pt}\setlength{\parskip}{0pt}
+  \item MetaTool \citep{huang2024metatool} tests whether LLMs decide to use tools and choose the right one, with subtasks including ``similar choices'', and finds that most of eight LLMs struggle; we use its single-tool set (20,614 requests over 199 tools) and reproduce that subtask, but sweep tool count and distractor type in a controlled way.
+  \item BFCL \citep{patil2025bfcl} evaluates function calling with full JSON tool definitions across many models; we separate retrieval from reasoning as the tool count grows, at far lower cost.
+  \item \citet{adaptschemas2025} identify \emph{schema misalignment}, small models inventing plausible tool names absent from the list, and reduce it by renaming tools to match pretraining (tested on MetaTool); our trial shows the same invented names, mostly at 50 tools, and we ask how much they depend on list length and similarity.
+  \item \citet{retrievers2026} show that tool-retrieval benchmarks with one correct tool per query underestimate retrievers, because many tools are functionally equivalent; this motivates our check of near-equivalent tool pairs (Risk 2), and we report retriever recall separately from the model's accuracy.
+  \item Lost in the Middle \citep{liu2023lost} shows that models use information in the middle of a long context less well than at its start or end; we log accuracy by the position of the correct tool.
+  \item \citet{sclar2023quantifying} show that small prompt-format changes can swing accuracy substantially; we vary schema format on purpose and report prompt length.
+  \item Gorilla \citep{patil2023gorilla} fine-tunes a model to call APIs from a large API set; we do not train, and study an off-the-shelf small model.
+  \item ToolLLM \citep{qin2023toolllm} pairs a trained model with an API retriever over 16,000+ real APIs; we isolate how much of the failure is retrieval.
+\end{itemize}
+
+\section{Approach}
+\textbf{Implement.} For each request we build a list containing the correct tool plus distractors, show it to the model with a fixed instruction, and score its answer. \textbf{Models and data.} Qwen2.5-3B (16-bit, main) and Qwen2.5-7B (4-bit, confirmation) \citep{qwen2025} on MetaTool (MIT licence; 199 tools with a name and a one-sentence description; data read from a pinned commit). We remove 51 exact duplicates and 11 requests labelled with conflicting tools (24 rows, 0.12\%), leaving 20,539 requests. \textbf{Vary (one at a time).} Tool count 5/10/20/50; distractors random (any domain) vs.\ similar (same domain, by embedding similarity); schema format name only / name + description / JSON; and a condition in which a free local embedding retriever passes only the top 5 tools. \textbf{Hold fixed.} The same 199 requests (one per tool), the same instruction, greedy decoding, and an answer capped at 16 tokens (tool name only). Two random seeds choose the distractors and their order.
+
+\section{Baseline and trial-run result}
+Baselines: chance (1/N); the retriever alone, without the model; Qwen2.5-3B at 5 tools; and (planned) a reproduction of the MetaTool ``similar choices'' test (995 requests, 10 tools each, the authors' prompt). \textbf{Trial run} (199 requests, one per tool, one seed; all values in \%):
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{llrrrrr}
+\toprule
+Distractors & Tools & Qwen2.5-3B acc. & Invalid & Retriever top-1 & Retriever recall@5 & Chance \\
+\midrule
+Random & 5 & 92.5 & 0.5 & 88.7 & 100.0 & 20 \\
+Random & 50 & 66.3 & 3.0 & 72.1 & 87.4 & 2 \\
+Similar & 5 & 81.4 & 0.0 & 75.9 & 100.0 & 20 \\
+Similar & 50 & 55.3 & 5.0 & 60.3 & 83.9 & 2 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In this single-seed trial the effect of tool count ($92.5-66.3=26.2$ points) is larger than the effect of similarity ($92.5-81.4=11.1$ points), the opposite of our claim, so the full two-seed study is a real test of it. At 50 tools the retriever alone beats the model (72.1 vs.\ 66.3 random; 60.3 vs.\ 55.3 similar), a first sign that part of the drop is a retrieval failure. Measured on a Colab T4 (one request at a time, plain \texttt{transformers}): 1,340 prompt tokens/s and 0.52\,s per request; the model weights occupy 6.3\,GB.
+
+\section{Evaluation plan}
+\textbf{Main metric:} tool-selection accuracy, exact match between the cleaned answer and the correct tool. No human or LLM judge is used; our only manual check is reading 50 answers to confirm the answer parser. \textbf{Diagnostics:} near-miss vs.\ unrelated errors, invalid-answer rate, recall@5 $\times$ accuracy-when-retrieved, accuracy by position of the correct tool, and prompt tokens and GPU time per condition. \textbf{Decision rule (fixed in advance):} effect of count $=\mathrm{Acc}(5,\text{random})-\mathrm{Acc}(50,\text{random})$; effect of similarity $=\mathrm{Acc}(5,\text{random})-\mathrm{Acc}(5,\text{similar})$. The claim holds if the similarity effect is larger and the 95\% confidence intervals do not overlap; otherwise we report that tool count dominates. With 199 requests per condition the interval is about $\pm 6$ points at 70\% accuracy, so smaller differences are not claimed; all conditions use the same requests (paired tests).
+
+\section{Compute budget}
+We run on Google Colab's free 15\,GB T4 GPU, in float16 (the T4 has no bfloat16); money spent: \$0. Prompts are processed one at a time, so memory stays close to the 6.3\,GB of 3B weights (measured); the 7B model in 4-bit needs \est{about 5.5\,GB}. GPU-hours $=$ prompt tokens $\div$ speed $\div\, 3600 \times 3$ (safety factor of 3). Token counts are exact (computed with the model's tokenizer over all 11,940 prompts per model); the 3B speed is measured in the trial, the 7B speed is an estimate.
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{4.2cm}p{3.9cm}r}
+\toprule
+Run & Arithmetic & GPU-h \\
+\midrule
+3B, full grid (11,940 prompts) & 5.2M $\div$ 1,340 $=$ 3,880 s & 3.3 \\
+7B 4-bit, full grid (11,940 prompts) & 5.2M $\div$ \est{500} $=$ 10,400 s & \est{8.7} \\
+MetaTool reproduction, both models & 0.7M $\div$ 1,340 $+$ 0.7M $\div$ \est{500} $=$ 1,920 s & \est{1.6} \\
+Contamination check (renamed tools, 3B) & 1.8M $\div$ 1,340 $=$ 1,340 s & 1.1 \\
+Retriever embeddings & CPU only & 0 \\
+Reserve for trial runs and debugging & & 3.0 \\
+\midrule
+\textbf{Total (course limit about 20)} & & \est{\textbf{about 18}} \\
+\bottomrule
+\end{tabular}
+\end{center}
+Batched inference (e.g.\ vLLM) would be faster, so these figures are upper bounds; if the measured 7B speed is lower than estimated, the 7B model runs on the core conditions only.
+
+\section{Timeline and division of work}
+Weeks end on Fridays; each task has one owner, and the whole team reviews every section.
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{1.9cm}p{7.7cm}l}
+\toprule
+Week & Task & Owner \\
+\midrule
+5 (to 9 Oct) & Trial run, cleaning, retriever and parser are done; read 50 trial answers to check the parser; put code and results in the repository & \todo{Name} \\
+6 (to 16 Oct) & 3B grid, random distractors, name + description, all tool counts & \todo{Name} \\
+7 (to 23 Oct) & 3B grid, similar distractors, retriever-filtered. \textbf{Switch point:} commit to Plan B if the grid is not done & \todo{Name} \\
+8 (to 30 Oct) & Other schema formats; MetaTool reproduction & \todo{Name} \\
+9 (to 6 Nov) & Qwen2.5-7B confirmation. \textbf{Check-in:} report which plan we are on & \todo{Name} \\
+10 (to 13 Nov) & Contamination check; error types; position analysis; read 50 answers and 50 near-miss errors & \todo{Name} \\
+11 (to 20 Nov) & Final runs and figures. \textbf{Stop all experiments} & \todo{Name} \\
+12 onward & Final report and presentation (dates from the handbook) & Whole team \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Risks and backup}
+\textbf{Risk 1: ceiling or floor effect.} MetaTool's tools are fairly distinct, so accuracy may stay near 95\% or fall near chance and hide differences. Early warning: the trial run, which shows neither (accuracy spans 55--93\%). Fix: a smaller model or 100 tools if too high; the 7B model as main model if too low.
+\par\textbf{Risk 2: similar tools are interchangeable.} Two flight plugins may both be correct, so some ``errors'' are labelling problems. Early warning: we read 50 near-miss errors by hand. Fix: report accuracy with and without near-equivalent pairs, or remove them from the similar pool.
+\par\textbf{Backup.} \emph{Plan B}, the smaller project we switch to if the grid is not finished by Week 7: Qwen2.5-3B only, name + description only, tool counts 5/10/20/50, random and similar distractors plus the retriever condition, 3,980 prompts and about 1.2 GPU-hours at the measured speed. \emph{Plan C} if no GPU is available: Qwen2.5-0.5B or 1.5B, 5 and 50 tools, about 1,600 prompts on a laptop CPU. All three plans answer the core question.
+
+\bibliographystyle{plainnat}
+{\footnotesize\setlength{\bibsep}{1pt}
+\bibliography{references}}
+
+\end{document}
