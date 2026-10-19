@@ -1,0 +1,25 @@
+Query,Tool
+Can you recommend a good book to read?,ProductSearch
+What is the weather forecast for tomorrow?,WeatherTool
+What's the weather like today?,WeatherTool
+What's the weather forecast for tomorrow in New York City?,WeatherTool
+What are the trending topics on Twitter right now?,NewsTool
+How can I improve my writing skills?,PolishTool
+Can you recommend a good book to read?,BookTool
+Can you generate a QR code for me?,create_qr_code
+Can you generate a QR code for me?,universal
+What is the weather forecast for tomorrow?,lsongai
+I'm planning a trip to Paris. Can you suggest some must-visit attractions?,rephrase
+What are the trending topics on Twitter right now?,jini
+I'm planning a trip to Paris. Can you suggest some must-visit attractions?,metaphor_search_api
+What's the weather forecast for tomorrow in New York City?,lsongai
+Can you recommend a good book to read?,internetSearch
+How can I improve my writing skills?,rephrase
+What are some popular tourist attractions in Paris?,MixerBox_WebSearchG_web_search
+Can you provide me with the contact information of a specific company?,chatspot
+What movies are currently playing in theaters?,lsongai
+Can you provide me with the contact information of a specific company?,clearbit_integration
+Can you recommend a good book to read?,word_sneak
+What's the weather like today?,word_sneak
+What are some popular tourist attractions in Paris?,word_sneak
+What movies are currently playing in theaters?,word_sneak

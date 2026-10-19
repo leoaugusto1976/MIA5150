@@ -1,0 +1,200 @@
+Query,Tool
+I want to introduce my 6-year-old to coding. What activities would be appropriate for that?,ABCmouse
+"""I need to know how many seminars our company has organized in the first quarter of 2022.""",AI2sql
+"I can't find anything to wear, give me some ideas!",AbleStyle
+What were the scores in the soccer matches between Germany and Italy in the past 10 days?,Agones
+I can't take it anymore! I want to immerse myself in a virtual life simulator and forget about my problems. Can you guide me on how to start?,Algorithma
+What map is currently being played in Ranked mode in Apex Legends? It would be great if you could find out.,ApexMap
+"I have a detailed concept for a mobile application with a well-defined set of features, interactions, and user interface design; unfortunately, I lack the necessary technical skills, knowledge, and expertise to develop and implement the app on my own.",AppyPieAIAppBuilder
+Find me a landscape painting from The Metropolitan Museum of Art that will transport me to a peaceful and serene place.,ArtCollection
+Can you tell me the average daily petrol price in New South Wales?,AusPetrolPrices
+Can you give me the surf report for Cottesloe Beach in Perth?,AusSurfReport
+I need to analyze the response time of different API endpoints on my Azure server. Is there a command for that?,AutoInfra1
+How do I print an image onto a shirt?,Bohita
+I can never find a good book to read. Everything I pick is boring!,BookTool
+What are some shows currently playing on Broadway in New York City? ,Broadway
+Please fetch all NOTAMs for HNL Airport.,C3_Glide
+"I need assistance in comprehensively parsing the detailed eligibility criteria, which are the specific requirements for individuals interested in participating in a particular clinical trial.",CTCP
+"I want to create an eye-catching, visually appealing and captivating advertisement that will effectively promote my car dealership, showcasing the wide range of vehicles available, the competitive prices, the excellent customer service, and the various special offers and deals exclusive to customers in Australia.",CarYardBard
+Can you please provide me with information about a reputable nonprofit organization that specifically focuses on addressing and putting an end to the issue of homelessness?,CharityTool
+I need to brainstorm some ideas for a new project. Can you assist me in visualizing them?,ChartTool
+"To extract text from a photo using ChatOCR, users can simply upload the image containing the desired text and let the ChatOCR algorithm automatically recognize and extract the text accurately.",ChatOCR
+"Users are inquiring whether there are any unique and distinctive features, as well as additional customizable choices, available in this particular checkers game.",Checkers
+"I'm a beginner in chess, can you guide me through a match?",Chess
+"I kindly request a detailed report on the current financial status of Rolls-Royce Holdings, along with their registered Companies House Number.",CompanyInfoTool
+"I'm interested in learning Russian for academic purposes, specifically to enhance my understanding of Russian literature and culture, as well as to potentially contribute to future research projects or academic collaborations related to Russian studies.",CourseTool
+Could you find me the catalog and manual for pump model ABC456?,CranePumpsManuals
+"I'm trying to make a game, and I need my sprite to shoot projectiles. How can I achieve that?",Creaticode_Extension_of_MIT_Scratch
+Can you help me calculate the exact number of months it will take for me to pay off my auto loan if I consistently make additional payments towards the principal amount?,CreditYelp
+"I'm not sure if the scoring for my cards in cribbage is correct, as I have been playing with different players who may have different scoring rules, and there is also some confusion regarding the point values assigned to specific card combinations.",CribbageScorer
+"This is unacceptable! I've already provided you with all the necessary information, but I have to repeat it every single time. Can you please store my personal details for future reference?",DataRetrievalTool
+How can I count calories easily?,DietTool
+I plan to make a bulk purchase of clothes from JC Penny. Are there any special promotions or coupons currently available?,Discount
+"This tarot card analysis tool is a scam, it doesn't provide any useful insights at all!",Dr_Thoths_Tarot
+"I want to know if there have been any earthquakes near my location recently, specifically within the past month, as I am concerned about the safety and potential impact in my area.",EarthquakeTool
+"I want to set up an out-of-office auto-reply for my email, specifically for when I am on vacation or away from work, how can I do that?",EmailByNylas
+"Could you please analyze the sentiment for the currency pair EUR/USD, specifically since the start of this year? Furthermore, I kindly request that you use hourly candles for the analysis and exclude any volume data in the process.",ExchangeTool
+How can I transform my text into an ASCII font?,Figlet
+Please give me the 24-hour price change percentage of Litecoin.,FinanceTool
+"Can you recommend some action-packed video games, preferably with intense combat, immersive graphics, and captivating storylines, for me to play on either PC, PlayStation, or Xbox platforms?",GameTool
+I want a gif related to birthday celebrations.,GifApi
+I need suggestions for a business gift to impress a potential client.,GiftTool
+"I would like to receive a variety of delicious, easy-to-make and healthy vegan recipes specific to the afternoon time sent to me as SMS messages by a specific frequency, such as daily or weekly.",Glowing
+Can you please assist me in integrating my Shopify store with both Google Ads and Microsoft Ads? My goal is to automate my advertising efforts and improve efficiency.,Google_Ads_Shopping_Microsoft_Ads_pay_per_click
+What does my health horoscope say for today?,Horoscopes_by_Inner_Self
+"I can't find any good properties in Mallorca, your AI-Power better be worth it!",HousePurchasingTool
+Hello! Can you assist me in finding a spacious apartment in New York City?,HouseRentingTool
+I need a picture to depict the bond between humans and nature for my blog post. Can you suggest one?,ImageSearch
+"Is it necessary to use pesticides on indoor plants? If so, which ones are safe to use?",IndoorPlants
+I'm actively seeking a job in Germany and in need of your assistance to explore and identify potential employment opportunities that align with my skills and qualifications.,JobTool
+I require immediate and comprehensive assistance in setting up efficient live chat sessions on my website to facilitate the process of booking meetings with clients.,KalendarAI
+I have a dataset that I want to import into Lark Base. How can you assist me?,LarkBaseImporter
+"The state has multiple tax brackets ranging from lowest to highest income levels, and each one is associated with different applicable rates that will be imposed upon your taxable income.",LawTool
+I need information on the investment strategies used by Magnetis.,Magnetis
+What are the current fashion trends for men?,Man_of_Many
+"Please help me find the location 7558,6176 on a map.",MapTool
+"I want to edit my selfie using photo editing software to make my skin look smoother, but I still want it to retain a natural and realistic appearance.",MediaModifyTool
+I want to watch something thrilling and suspenseful. Any recommendations?,MediaTool
+Make a meme that captures my excitement for the weekend.,MemeTool
+"How can I simplify my flashcards by breaking down the content into smaller, bite-sized chunks, using clear language, and incorporating visual aids such as diagrams or illustrations, all aimed at facilitating better memorization?",MemoryTool
+"Can you accurately and professionally translate this email, which I received, written in Italian, into English?",MixerBox_Translate_AI_language_tutor
+Can you use a search engine to find a variety of healthy dessert recipes that are both delicious and nutritious?,MixerBox_WebSearchG_web_search
+"I'm in the mood for some energetic electronic music, preferably with fast-paced beats, catchy melodies, and pulsating basslines that can keep me energized and dancing throughout the night.",MusicTool
+"How can I manage a team of remote writers effectively by implementing communication tools, such as project management software, video conferencing, and instant messaging, to facilitate collaboration, ensure clear instructions and deadlines, provide continuous feedback, and encourage open communication channels?",MyWritingCompanion
+"Can you quickly search and display various high-resolution images of the awe-inspiring International Space Station, showcasing its striking exterior and mesmerizing interior?",NASATool
+Please provide a comprehensive update on current happenings in the United Kingdom as reported by various news outlets.,NewsTool
+"Is there a plugin available, preferably for productivity or task management, that can provide features and tools to help me stay focused, manage my tasks efficiently, and maintain organizational structure?",NotesTool
+Search for Twitter keywords related to technology in Japan.,Now
+"Could you kindly provide me with any testimonials or customer reviews specifically for the AI-enabled form building tool, magicform.ai?",PDF&URLTool
+I want to share this chat conversation with someone who doesn't have access to ChatGPT by generating a transcript of the conversation and sending it via email or other means for them to read and follow along.,PDF_Exporter
+"I've been sitting for long hours due to work from home, and it's taking a toll on my back. Can you recommend exercises to alleviate back pain and improve posture?",Planfit
+Are there any podcasts that talk about self-improvement and personal development?,PodcastTool
+Can you refine the AI response to make it more accurate?,PolishTool
+Could you compare Samsung Galaxy Tab S6 and Apple iPad Pro for me? I am considering their performance and display.,ProductComparison
+I need help finding a reliable and affordable vacuum cleaner for my home. Can you provide some options?,ProductSearch
+This crossword creator is so frustrating! There's no clear instructions on how to create a crossword puzzle.,Puzzle_Constructor
+"Is there publicly accessible information available on the financial disclosures of individual members of Congress, including details about their investments in specific companies, such as the amount invested, the companies involved, and any potential conflicts of interest that may arise from these investments?",QuiverQuantitative
+I need some code snippets for implementing a linear regression model in R.,RepoTool
+Please search for the most recent scientific research paper on cancer treatment options and provide it to me.,ResearchFinder
+I'm angry that I can't make sense of the details in this scholarly article. ,ResearchHelper
+Can you recommend a trendy cafe in Berlin for brunch?,RestaurantBookingTool
+I have been working in the advertising industry for a decade. I'd need help rearranging my resume before I start applying to higher-level positions.,ResumeTool
+Do you have any suggestions for a durable and comfortable office chair on Amazon?,Review
+"""Can you analyze my current advertising strategies and suggest improvements?""",RoboAd
+Please let me know if there are any roadworks or speed cameras on Brighton Road today.,SASpeedCameras
+What are some high-ranking keywords in the automobile industry?,SEOTool
+This is unacceptable! I need to update the software on my server urgently. ,SSH
+"I have an image of my broken car part, can you identify what part it is?",SceneXplain
+I'm trying to have a smoother online shopping experience by utilizing a QR code. Can your tool provide that?,ShoppingAssistant
+What does the horoscope say for Sagittarius on March 17th?,StrologyTool
+I'm looking for Substack newsletters that focus on finance and investment strategies. Can you help me find the best ones?,Substack_IQ
+I'm in the mood for a game. Can you provide me with a sudoku challenge?,Sudoku
+"""I'm finding this research paper a bit complex. Could you summarize it for me? Here's the PDF link.""",SummarizeAnything_pr
+Help me find a supercharger for my Rivian R1T truck in Denver.,SuperchargeMyEV
+Can you recommend any skilled engineers with expertise in robotics engineering for a specific robotics project I'm currently working on? I require professionals who have substantial experience in this field.,TalentOrg
+How can Talkface help me with IELTS speaking?,Talkface_IELTS_Prep
+I can't believe how much sales tax I have to pay on this purchase! Can you help me calculate it? This is ridiculous!,Tax_Calculator
+"To determine if you have emerged victorious in the game of Tic Tac Toe, you need to examine the game board and identify if any player has successfully placed three of their respective symbols (X or O) in a horizontal, vertical, or diagonal arrangement.",TicTacToe
+I need information about the best places to try local Singaporean cuisine.,TripAdviceTool
+"Can you help me find a hotel in Hakone, Japan that has a hot spring facility available for guests to enjoy during their stay?",TripTool
+I need a domain name for my bakery and confectionery business. Can you recommend some options that sound sweet and appealing?,URLTool
+Could you summarize this video from the URL?,VideoSummarizeTool
+I have this amazing idea for a travel video showcasing the most beautiful beaches in the world. Can you help me bring it to life?,Visla
+Can you give me the weather forecast for the next hour in Tokyo?,WeatherTool
+"I need to find out specifically how the popular shopping website performed on Black Friday last year, including details about sales, deals, and customer response.",WebRewind
+"Yes, users can post the content generated by ChatGPT to their Wordpress blog by utilizing the Wordpress REST API to make HTTP requests and interact with the blog programmatically. This allows seamless integration between ChatGPT and Wordpress, enabling users to automatically publish the generated content on their blog.",WebsiteTool
+I have a list of customer comments regarding our website. Can you generate a word cloud to identify the most frequently mentioned aspects?,WordCloud
+I can't find an important document in my Google Drive.,Zapier
+"This is infuriating! I've been trying to convert my ABC music notation to audio, but I can't find any solution!",abc_to_audio
+"Hey Chatbot, I have a blog and I want to monetize my outgoing traffic. Can you help me with that?",ad4mat
+"Hey, ChatGPT! There's a plugin I've been hearing about that could make me more productive. Could you tell me about it?",aiAgents
+What are the pros and cons of starting my own online store?,ai_council
+Is the air quality good in Boston for the next two days? I have a marathon to run.,airqualityforeast
+"I am currently seeking specific 3D assets such as character models, objects, textures, and environments in order to effectively develop and enhance a captivating virtual reality game.",assetOvi
+What is the US Census API?,blockatlas
+Could you thoroughly analyze the keyword I have chosen for my website and provide me with in-depth and valuable SEO insights and recommendations that I can utilize to enhance and refine my overall strategy?,bramework
+Can you provide me with the logo for Apple Inc.?,brandfetch
+"I need the written record, or transcript, of the team meeting we collectively conducted during the previous week. Can you please assist me by retrieving this document?",buildbetter
+Can you calculate the area of a circle with a radius of 8 using the formula pi*r^2?,calculator
+Who are the best champions for split-pushing in League of Legends?,champdex
+"I want to collaborate with my team members on a project in Notion by inviting them to join the workspace, assigning tasks to each member, setting deadlines and tracking progress, sharing relevant documents, and holding discussions and meetings.",chat_with_workspace
+I need some sales data.,chatspot
+Can you show me information about a company using Clearbit APIs?,clearbit_integration
+What are the latest clinical trials for Alzheimer's disease? ,clinical_trial_radar
+"My CLINQ account is not displaying my call history, can you help me with that?",clinq
+Can you tell me about any recent internet outages in my area?,cloudflare_radar
+"I'm curious about the specific Pay-Per-Click (PPC) advertisements that my competitor is currently investing in, as I would like to gather more detailed information about their marketing strategies and potentially use it to improve my own advertising campaigns.",competitorppcads
+Can you help me find a dealer that sells the car I'm looking for?,copilot
+Hi! I need help with making the sales copy on this landing page more engaging. Could you please check it out? Here's the URL: [insert URL].,copywriter
+Can you clue me in on a word using only emojis? I love emoji puzzles!,crafty_clues
+I need a QR code for a YouTube video. How do I generate it?,create_qr_code
+Can you help me create a new task for the upcoming project?,dart
+"It feels like my productivity has been fluctuating lately, can you analyze my work hours and decisions to determine if there's a pattern?",decision_journal
+"I want to create a web app, but I don't know how to code. Can you assist me with DeployScript?",deployscript
+Hi ChatGPT! I need some inspiration for my next coding project. Can you recommend some articles from DEV Community that showcase interesting projects?,dev
+Can you roll d20 to determine the duration of the spell?,diceroller
+"I want to make a good impression in my email to a company, can you help me with that?",dover_outreach
+I would like to create a downloadable file of this conversation. Can you guide me on how to do it?,exportchat
+"Get me a list of top-rated web development agencies in London, UK.",find_agency
+How can I create an interactive questionnaire for my market research project?,form
+Show me funding options for social impact projects in India.,fundsdbsearch
+I came across a website that seems fishy. Can you check if it's involved in any phishing scams?,hackit_web_scanner
+I'm worried that my email has been involved in a data hack. Can you verify this for me?,hacktrack
+"Please provide me with a specific hadith, from Islamic traditions, that thoroughly discusses the rewards and benefits associated with acts of charity.",hadith
+What are the local animal transporters in my area?,haulingbuddies
+"Before I leave, can you please check if there are any vacant parking spaces at the car park near Block 567 Tampines Street 11?",hdbcarpark
+"Hey Gen, I want to add a personal touch to my video tutorials by including unique animations, personalized introductions, and incorporating my own personal experiences and anecdotes throughout the videos.",heygen
+"What are the recent health guidelines regarding Flu in San Francisco, California?",hubbubworld_hubbub_1
+"Could you kindly provide me with a comprehensive list of the most popular and must-visit tourist attractions in the beautiful city of Paris, France, which includes iconic landmarks such as the Eiffel Tower, Louvre Museum, Notre-Dame Cathedral, Champs-鑴lys鑼卐s, and Montmartre?",internetSearch
+Can you provide me with a list of the top 10 most popular and widely discussed topics currently trending on Twitter?,jini
+"Can you provide me with the up-to-date live soccer standings, including team rankings, point totals, and goal differentials, for the Premier League?",keyplays_football
+What relevant keywords should I include in my vegan cooking recipe article? ,keywordexplorer
+Could you provide information on the frequency of subway trains between Busan Station and Haeundae on weekdays?,korea_subway
+How can I effectively prioritize features for my product roadmap?,kraftful
+I'm new in town and looking for a reliable mechanic. Any recommendations?,local
+"This is ridiculous! Everyone else can provide me with the current location of the ISS and the names of the astronauts, but you can't! ",locator
+I need a funny meme to cheer me up!,lsongai
+"What is the meaning of the keyword ability ""trample"" in MTG?",magi_codex
+Why is it so hard for me to understand my own thoughts and feelings?,mbti
+Show me the top-rated sci-fi movies of all time.,metaphor_search_api
+I want to start waking up early but I can hardly get up before 9 AM. Do you have any tips?,mini_habits
+Which players are performing well in the NHL this season?,ndricks_sports_api
+"Can you help me to troubleshoot my SQL script for data extraction from a database, which seems to be returning an incorrect output?",noteable
+Can you provide an in-depth analysis of Apple Inc's financial health over the past five years?,ph_ai_news_query
+I need a realistic image of a vast desert landscape with sand dunes and a breathtaking sunset. Is there a plugin that specializes in desert scenery?,photorealistic
+"I need a professional-looking PDF presentation, consisting of visually compelling slides and informative content, that effectively showcases the various business services my company offers. Can you skillfully design and create this highly engaging presentation for me?",placid
+What is the correlation between cryptocurrencies and stocks? Can you provide some insights on that?,portfoliopilot
+"I need a QR code for my business card, can you generate one for me?",qreator
+Do you have any cooking tips I can use?,recipe_retrieval
+"Can you please create a detailed and comprehensive note, including key points and important highlights, summarizing our in-depth discussion on the latest software updates?",reflect_notes
+"What are some effective ways to manage stress and anxiety, especially for individuals who are experiencing high levels of stress due to work pressure, personal relationship issues, or financial difficulties, and are looking for practical and easily implementable strategies to effectively cope with these challenges and improve their mental well-being?",rephrase
+Which Sake brands are known for their strong aroma?,sakenowa
+I'm really interested in learning about graphic design. Do you have any suggestions for design courses I can take?,search
+Hey! I'm curious about how to identify and analyze competitors' SEO strategies. Is there a way you can assist me with that?,seoanalysis
+Where can I find the best Father's Day gifts?,shimmer_daily
+I'm interested in attending a baseball game this weekend. Can you provide information on available tickets?,smarttsicketsai
+Here's a cool shot of a rock concert I attended. Suggest me some rocking hashtags and soundtracks.,social_media_muse
+Who are the most influential finance experts on Twitter?,socialsearch
+"How do I say ""hello"" in Spanish?",speak
+I have a long article that I need to convert to audio for my podcast. Can you help me with that?,speechki_tts_plugin
+"I'm curious about the Hubble Space Telescope and would like to know more about its history, scientific discoveries, and latest advancements and how it has contributed to our understanding of the universe.",stellarexplorer
+"I need expert assistance from a creative writer who can help me generate an adventurous and captivating story about a long-lost treasure hidden deep within an enchanting and enigmatic jungle, filled with ancient ruins, treacherous obstacles, and intriguing secrets waiting to be unraveled.",storybird_stories
+How can I integrate customer relationship management into my existing ERP application for better customer service?,tailor_erp
+Can you provide a list of forwards who have the most shots on target this season?,talkfpl
+"""I'd like to know the current waiting times for all the roller coasters in Six Flags Magic Mountain.""",themeparkhipster
+Could you please give me the current time in Melbourne?,timemachine
+I'm interested in learning about the samurai warriors in feudal Japan.,timeport
+Is there a way to track the delivery of my beauty products on Tira?,tira
+Where can I find detailed research articles on the effect of microdosing psilocybin for depression?,total_query_meta_search_engine
+I'm having a hard time remembering how to play the F# diminished chord. Can you provide a diagram?,uberchord
+I want to read the speeches given by Members of Parliament on the topic of immigration.,uk_politics
+Can you help me be more efficient?,universal
+"I need recommendations for at-home workout videos on YouTube that are suitable for beginners, include a variety of exercises targeting different muscle groups, and have clear instructions for proper form and modifications.",video_highlight
+"Can you search on reputable websites and academic journals for recent articles published within the past year about the numerous physical and mental health benefits of meditation, including its effects on stress reduction, improved focus, and increased overall well-being? Once you have found the most recent ones, please share the titles, authors, and summaries of those articles with me.",web_requests
+"I'm interested in a specific topic related to technology and artificial intelligence, specifically about how these advancements are revolutionizing the healthcare industry and improving patient outcomes.",web_scraper
+"I accidentally created a duplicate webhook while trying to set up the integration, and now I need assistance in removing or deactivating the duplicate webhook.",webhooks
+What is the performance of my website?,website_performance_insights
+"What are some newly released movies, tv shows, or music albums on popular streaming platforms like Netflix, Hulu, or Spotify that you would personally recommend, considering factors such as genre preferences, ratings, and audience appeal?",what_to_watch
+Can you please count the number of words and characters in this paragraph for me?,word_counter
+Guess what? It's game time! Let's play Word Sneak and see who's the master of words! ,word_sneak
+"I need to find a specific post titled ""How to Improve SEO"" that was published on my website last month, on October 15th. Can you help me locate it?",wpinteract
