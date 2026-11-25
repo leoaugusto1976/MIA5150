@@ -1,0 +1,7 @@
+model,format,distractors,5 tools,"5 tools, padded to 50-tool length",oracle top-5 (from 10),oracle top-5 (from 20),oracle top-5 (from 50),retriever top-5 (from 50),50 tools,retriever recall@5,LLM acc. when retrieved
+7B,name only,random,,,,,,,,,
+7B,name only,similar,,,,,,,,,
+7B,name + description,random,96.23115577889448,93.71859296482413,95.22613065326632,90.45226130653266,88.94472361809045,82.1608040201005,78.89447236180904,87.43718592964824,93.96551724137932
+7B,name + description,similar,79.89949748743719,78.39195979899498,80.65326633165829,78.14070351758794,77.63819095477386,73.36683417085426,69.34673366834171,83.41708542713567,87.95180722891565
+7B,JSON,random,,,,,,,,,
+7B,JSON,similar,,,,,,,,,

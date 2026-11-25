@@ -1,0 +1,29 @@
+MIA 5150 project: tool selection at scale (retrieval or reasoning?)
+Final report due Friday 4 December 2026. Six pages max (excluding references and the contributions appendix).
+
+THE ONE-LINE RESULT
+For Qwen2.5-3B, list length hurts accuracy more than similar-looking tools, and most of the drop is the model
+failing to find the tool in a long list. For Qwen2.5-7B the direction is the same but the statistical test is
+inconclusive; the report says so openly.
+
+WHAT IS IN EACH FOLDER
+1_report/                    The full report draft (report.tex and a plain-text copy), the references, the three figures
+                             it uses, and the original proposal. Compile report.tex on Overleaf with the NeurIPS 2026
+                             template (neurips_2026.sty is not included; download it from the course page).
+2_presentation_figures/      All figures as PNG. fig0 = method diagram, fig1 = accuracy vs number of tools,
+                             fig2 = decision rule (count vs similarity), fig3 = where the 5->50 drop comes from,
+                             fig4 = position of the correct tool.
+3_numbers/                   RESULTS.md has every number in the report; the CSV files are the same tables.
+                             Do not change numbers by hand. They all come from here.
+4_manual_labels_to_check/    50 parser answers and 50 near-miss tool pairs that were labelled by an AI assistant.
+                             One of you must read them and confirm or correct the labels. The 7B result depends on them.
+5_code_and_reproduction/     README, the single Colab notebook that reruns everything, and the zip it needs.
+                             Only needed if you want to run the code. See the README first.
+
+WHAT IS STILL OPEN
+- Compile the report on Overleaf and check it fits in six pages (it has never been compiled).
+- Fill the red \todo items in report.tex: the repository URL and a contribution paragraph for each of the three members.
+- Confirm the manual labels (folder 4).
+- Rewrite some paragraphs in your own words, especially Analysis and discussion.
+- Verify the new BGE citation (xiao2023cpack) in references.bib.
+- Presentation: not started.

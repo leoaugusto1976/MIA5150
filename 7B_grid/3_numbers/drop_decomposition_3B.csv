@@ -1,0 +1,9 @@
+model,distractors,component,points,95% CI
+3B,random,total drop (5 → 50),26.63316582914573,"[21.6, 31.9]"
+3B,random,prompt length (5 → padded 5),4.2713567839196,"[1.8, 7.0]"
+3B,random,harder competitors (padded 5 → oracle top-5 from 50),1.7587939698492483,"[-1.8, 5.5]"
+3B,random,finding the tool among 50 (oracle top-5 → full 50),20.603015075376884,"[15.8, 25.4]"
+3B,similar,total drop (5 → 50),15.577889447236181,"[10.3, 20.9]"
+3B,similar,prompt length (5 → padded 5),4.2713567839196,"[1.0, 7.5]"
+3B,similar,harder competitors (padded 5 → oracle top-5 from 50),-4.522613065326642,"[-9.3, 0.3]"
+3B,similar,finding the tool among 50 (oracle top-5 → full 50),15.829145728643223,"[10.6, 21.1]"

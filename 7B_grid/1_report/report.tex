@@ -1,0 +1,158 @@
+\documentclass{article}
+
+% Numeric citations
+\PassOptionsToPackage{numbers, compress}{natbib}
+
+% Default option = submission format. Needs neurips_2026.sty from the course template (same as the proposal).
+\usepackage{neurips_2026}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{graphicx}
+
+% RED = still to be filled in or confirmed by the team before submitting.
+\newcommand{\todo}[1]{{\color{red}\textbf{[#1]}}}
+
+\title{Tool Selection at Scale: Is the Accuracy Drop a Retrieval or a Reasoning Problem?}
+
+\author{%
+  Ala'A Ahmad Alsatari \\ University of Ottawa \\ \texttt{aalsa068@uottawa.ca} \And
+  Sharan Rohit Raj Natarajan \\ University of Ottawa \\ \texttt{snata010@uottawa.ca} \And
+  Leo Da Cunha Fonseca \\ University of Ottawa \\ \texttt{ldacu089@uottawa.ca}
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Language models choose worse tools as the tool list gets longer, but it is not obvious why. Perhaps a long list simply hides the right tool; perhaps the extra tools are look-alikes that confuse the model. We expected the look-alikes to matter more. To test this we ran Qwen2.5-3B and a 4-bit Qwen2.5-7B on MetaTool (199 tools) and changed the list size (5 to 50), whether the distractors were random or similar to the right tool, and how the tools were described. We also added retriever and oracle top-5 conditions to separate \emph{finding} a tool from \emph{choosing between} tools. The expectation did not hold. For 3B with name + description, accuracy drops from 91.7\% at 5 tools to 65.1\% at 50, while similar distractors cost only 17.8 points at 5 tools. The paired difference between the two effects is $-8.8$ points (95\% CI $[-13.8,-3.8]$) in favour of tool count, and the same holds in all three schema formats. For 7B the two effects are about the same size (17.3 vs.\ 16.3 points), so we cannot call it. Most of the loss is about finding: when the right tool is guaranteed to be among five candidates, the 3B drop shrinks from 26.6 to about 6 points. An embedding retriever wins back some of it, but it is capped by its recall@5 (87.4\% with random distractors, 83.4\% with similar ones).
+\end{abstract}
+
+\section{Introduction}
+An agent that uses tools has to pick the right one from a list, given only the user's request. Long lists use up context and the picks get worse, which raises a simple question: is the model failing to \emph{find} the tool, or failing to tell it apart from similar ones, such as \texttt{search\_flights} and \texttt{book\_flight}? The answer changes the fix. If similar tools are the problem, better descriptions should help. If length is the problem, the model should be shown fewer tools, for example by a retriever.
+
+Our proposal claimed that similarity matters more than count, and we fixed the test for that claim before running the full grid. The claim failed for the 3B model and was inconclusive for 7B. This paper contributes:
+\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\topsep}{2pt}
+  \item a grid on MetaTool that varies list size, distractor similarity, schema format and prompt length (16,716 prompts for Qwen2.5-3B, 7,164 for a 4-bit Qwen2.5-7B), with paired bootstrap intervals;
+  \item a breakdown of the 5-to-50 drop into prompt length, harder competitors and finding the tool, which shows that most of the loss is about finding;
+  \item robustness checks: neutral tool names, MetaTool's released prompts in published and shuffled order, and rescoring that accepts interchangeable tools.
+\end{itemize}
+
+\section{Related work}
+MetaTool \citep{huang2024metatool} tests whether models decide to use a tool and which one, including a ``similar choices'' subtask; BFCL \citep{patil2025bfcl} tests function calling with full JSON definitions. We use MetaTool's data but sweep tool count and distractor type in a controlled way. Gorilla \citep{patil2023gorilla} and ToolLLM \citep{qin2023toolllm} train models for large API sets (ToolLLM adds an API retriever); we study an off-the-shelf small model instead. \citet{retrievers2026} show that one-correct-tool labels understate retrievers because many tools are interchangeable, which is why we check near-equivalent pairs. Small models also invent plausible tool names \citep{adaptschemas2025}, and we see this too. Prompt format can swing accuracy \citep{sclar2023quantifying}, so we vary the schema format on purpose. Models use the middle of a long context less well \citep{liu2023lost}, so we log the position of the correct tool.
+
+\section{Method}
+% Optional method diagram (uncomment if there is room within the 6 pages):
+% \begin{figure}[t]\centering\includegraphics[width=\linewidth]{figures/fig0_method.png}
+% \caption{How one prompt is built, answered and scored.}\label{fig:method}\end{figure}
+\textbf{Data.} We use MetaTool's single-tool set (MIT licence): 199 tools, each with a name and a one-sentence description. After removing 51 exact duplicates and 11 requests with conflicting labels, 20,539 requests remain. The test set is one request per tool (199 requests, seed 42). It is the same in every condition, so all comparisons are paired.
+
+\textbf{Lists.} For each request we build nested lists of 5, 10, 20 and 50 tools that contain the correct tool, in random order. \emph{Random} distractors are drawn uniformly from the other 198 tools. \emph{Similar} distractors are the tools closest to the correct one, where a tool is represented by the mean BGE-small embedding \citep{xiao2023cpack} of its other user requests (up to 100 per tool, test requests excluded). Two seeds (1 and 2) draw the random lists and the orders, giving 3,184 lists. The prompt is a fixed instruction (``Choose the ONE tool that best solves the request. Answer with the exact tool name only, and nothing else''), the tool list, the request, and ``Tool name:''. Decoding is greedy with at most 16 new tokens. Tools are shown in one of three formats: name only, name + description, or JSON (one \texttt{\{"name", "description"\}} object per tool).
+
+\textbf{Finding versus choosing.} Three extra conditions pull the two apart. \emph{Retriever top-5}: an embedding retriever (BGE-small, request against tool description) ranks the 50-tool list and the model sees only the top 5, so the correct tool can be missing. \emph{Oracle top-5}: the correct tool plus the retriever's top 4 other tools from the $N$-tool list, so retrieval cannot fail and the competitors are the hardest ones. \emph{Padded}: the 5-tool prompt padded with neutral text (an essay by Emerson) to the token length of its 50-tool prompt, which isolates length from content. The 5$\to$50 drop then splits into three additive parts: length (5 $\to$ padded 5), harder competitors (padded 5 $\to$ oracle top-5 from 50), and finding the tool (oracle top-5 $\to$ full 50 list).
+
+\textbf{Scoring and decision rule.} A prompt is correct if the first line of the answer equals a listed tool (case-insensitive, quotes stripped). A lenient parser, which looks for a single listed tool anywhere in the answer, is used only as a diagnostic. We fixed the rule in advance. Count effect $=\mathrm{Acc}(5,\text{random})-\mathrm{Acc}(50,\text{random})$; similarity effect $=\mathrm{Acc}(5,\text{random})-\mathrm{Acc}(5,\text{similar})$. We resample the 199 requests 10,000 times (seeds averaged per request) and take a 95\% interval of (similarity $-$ count). If it is above 0, similarity dominates; below 0, count dominates; otherwise the result is inconclusive. Error ratios (errors at 50 tools over errors at 5) serve as a sensitivity check.
+
+\section{Experiments and results}
+\textbf{Setup.} Qwen2.5-3B-Instruct \citep{qwen2025} ran in float16 and Qwen2.5-7B-Instruct in 4-bit NF4 (bitsandbytes), both on a free Colab T4 with one prompt at a time. The 3B grid took 2.16 GPU-hours and the 7B runs about 2. The 7B model ran with name + description only: 3,980 main and retriever prompts plus the oracle and padded prompts, 7,164 in all. We also ran on an Apple M3 Mac: the neutral-name and MetaTool 3B runs (fp16), and MetaTool 7B (MLX 4-bit). The prompts we rebuilt on the Mac have exactly the team's token counts (16,716 of 16,716).
+
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Accuracy (\%), 199 requests $\times$ 2 seeds. Retriever top-5 is from the 50-tool list.}\label{tab:acc}
+\begin{tabular}{llrrrrrr}
+\toprule
+ & & \multicolumn{2}{c}{5 tools} & \multicolumn{2}{c}{50 tools} & \multicolumn{2}{c}{Retriever top-5} \\
+Model & Format & random & similar & random & similar & random & similar \\
+\midrule
+3B & name only & 75.9 & 54.3 & 43.7 & 36.4 & 60.3 & 52.0 \\
+3B & name + desc. & 91.7 & 73.9 & 65.1 & 58.3 & 75.9 & 65.8 \\
+3B & JSON & 93.5 & 72.1 & 64.3 & 53.3 & 77.4 & 66.8 \\
+7B & name + desc. & 96.2 & 79.9 & 78.9 & 69.3 & 82.2 & 73.4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig1_accuracy_3b.png}
+\caption{Qwen2.5-3B accuracy against list size (bands: 95\% bootstrap intervals). Chance is 1/N.}\label{fig:acc}
+\end{figure}
+
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\caption{Decision rule (points; 95\% paired-bootstrap intervals). Count effect is the 5$\to$50 drop (random); similarity effect is random$\to$similar at 5 tools. The last column re-scores after accepting 20 interchangeable near-miss pairs as correct (Section~\ref{sec:disc}).}\label{tab:dec}
+\begin{tabular}{llrrrll}
+\toprule
+Model & Format & Count & Similarity & Sim.\ $-$ count & Outcome & Pairs accepted \\
+\midrule
+3B & name only & 32.2 & 21.6 & $-10.6$ $[-15.8,-5.3]$ & count & count \\
+3B & name + desc. & 26.6 & 17.8 & $-8.8$ $[-13.8,-3.8]$ & count & count \\
+3B & JSON & 29.1 & 21.4 & $-7.8$ $[-13.1,-2.5]$ & count & count \\
+7B & name + desc. & 17.3 & 16.3 & $-1.0$ $[-5.5,3.8]$ & inconclusive & count \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Main result.} Accuracy falls with list size in every setting, and similar distractors lower it at every size (Table~\ref{tab:acc}, Fig.~\ref{fig:acc}). Against our rule, tool count wins for the 3B model in all three formats, and the 7B result is inconclusive (Table~\ref{tab:dec}). Measured as error ratios the two effects are close. For 3B name + description, errors grow 4.2$\times$ (95\% CI 3.2--6.1) from 5 to 50 random tools and 3.2$\times$ (2.3--4.7) from random to similar at 5 tools; for 7B the figures are 5.6$\times$ and 5.3$\times$. Format matters a lot: descriptions add 15.8 points at 5 tools and 21.4 at 50 (3B, random). JSON adds nothing over name + description (93.5 vs.\ 91.7 at 5 tools, 64.3 vs.\ 65.1 at 50) while using 29\% more prompt tokens (770 vs.\ 596 on average).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.78\linewidth]{figures/fig3_retrieval_vs_reasoning_3B.png}
+\caption{Qwen2.5-3B, name + description: the same requests under five conditions.}\label{fig:dec}
+\end{figure}
+
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Where the 5$\to$50 drop comes from (points; name + description). Interval for the last column only; the ``competitors'' interval includes 0 for 3B random and 7B similar.}\label{tab:parts}
+\begin{tabular}{llrrrrr}
+\toprule
+Model & Distractors & Total drop & Length & Competitors & Finding the tool & 95\% CI \\
+\midrule
+3B & random & 26.6 & 4.3 & 1.8 & 20.6 & $[15.8,25.4]$ \\
+3B & similar & 15.6 & 4.3 & $-4.5$ & 15.8 & $[10.6,21.1]$ \\
+7B & random & 17.3 & 2.5 & 4.8 & 10.1 & $[6.3,13.8]$ \\
+7B & similar & 10.6 & 1.5 & 0.8 & 8.3 & $[3.8,13.1]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Finding versus choosing.} Padding a 5-tool prompt to the 50-tool length costs 4.3 points for 3B and 2.5 for 7B, so length by itself explains little. An oracle top-5 list taken from 50 tools keeps most of the 5-tool accuracy (3B random 85.7 vs.\ 91.7; 7B 88.9 vs.\ 96.2). Going on to the full 50-tool list loses another 20.6 and 10.1 points (Table~\ref{tab:parts}, Fig.~\ref{fig:dec}). The retriever wins back some of this (3B random 75.9 vs.\ 65.1; 7B 82.2 vs.\ 78.9). Its accuracy is recall@5 times accuracy when the tool is retrieved: $0.874\times0.868=0.759$ for 3B random and $0.874\times0.940=0.822$ for 7B.
+
+\textbf{Checks.} (i) \emph{Neutral names.} Showing each tool as a random code (\texttt{tool\_k7q2}) with its description unchanged moves accuracy by $-4.0$ to $+2.3$ points over the eight conditions; every interval includes 0, and count still wins ($-8.3$ points, 95\% CI $[-14.1,-2.8]$). (ii) \emph{MetaTool's released prompts} (995 prompts, 10 tools each, the correct tool always listed first). As published, 3B scores 54.7\% and 7B 67.5\%; shuffled, 58.1\% and 74.0\%. Answers of ``None'' count as wrong (3B 32--35\%, 7B 8--11\%).
+
+\section{Analysis and discussion}\label{sec:disc}
+\textbf{Count beats similarity, mostly through finding.} For these small models, how many tools you show matters more than how alike they are, and most of the extra loss comes from having to find the tool. If the correct tool is guaranteed to be among five candidates, even the five hardest, the 50-tool context costs only about 6 points for 3B and 7 for 7B (random). So the models can separate look-alikes when there are few of them; what they struggle with is picking one tool out of fifty. In the proposal's terms this is a retrieval-type failure, and the fix is to pass fewer tools.
+
+\textbf{Similarity matters most in short lists.} At 5 tools, similar distractors cost 17.8 points (3B), but at 50 tools only 6.8 (65.1 vs.\ 58.3). One explanation is that a random 50-tool list already contains many look-alikes by chance. This fits the error types: the share of wrong answers that are near-misses (a tool among the correct one's nine closest) is 26\% at 5 random tools and about 30\% at 20 and 50. We did not test the explanation directly.
+
+\textbf{Points or ratios.} By points, count wins for 3B. By error ratios the two effects fall inside each other's intervals, and for 7B they are equal. Accuracy near the ceiling hides how much more often a model fails, so which cause looks bigger depends on the measure. ``Count wins'' also does not mean similarity is harmless: it costs 16 to 22 points at 5 tools in every setting.
+
+\textbf{Interchangeable tools.} Of the 50 near-miss errors we read, 20 pairs looked interchangeable, meaning both tools fit the request. If those count as correct, the similarity effect falls from 17.8 to 11.8 points (3B) and from 16.3 to 10.1 (7B). Count then wins in all four rows, and the 7B result becomes clear ($-6$ points, CI $[-10.3,-2.0]$). Label noise therefore makes our conclusion stronger, not weaker. The labels are provisional, as noted below.
+
+\textbf{Smaller findings.} Descriptions help the model both find and separate tools, and they lower both effects, but count wins in every format, so the result is not a quirk of one schema. At 50 tools accuracy is higher when the correct tool is the very first (73.7\%, 57 prompts) or last (69.4\%, 36) entry than on average (53.5\%). Grouped by fifths of the list, though, the curve is nearly flat (56.1\% in the first fifth, 52.2\% in the last), so we do not claim a lost-in-the-middle effect \citep{liu2023lost}. Invalid answers grow with list size (name + description: 0.5\% at 5 tools, 4.8\% at 50). Most are invented names, and 13 of the 34 at 50 tools are a listed tool re-spelled, such as \texttt{DoverOutreach} for \texttt{dover\_outreach}, the schema misalignment that \citet{adaptschemas2025} describe. Finally, MetaTool's published prompts put the correct tool first in all 995 cases and reuse it in the few-shot examples in 488, yet 3B and 7B score 3.4 and 6.5 points \emph{lower} as published than shuffled. We saw no sign that putting the right tool first inflates the score. The many ``None'' answers from 3B, which we count as wrong, matter more, so our MetaTool numbers are lower bounds.
+
+\section{Limitations}
+The test set is small: 199 requests, one per tool, so intervals are about $\pm5$ points, and the two seeds change only the lists, not the requests. The 7B model ran with name + description only, although the proposal planned all three formats, so 7B has no format comparison and its decision rule stays inconclusive. The runs also mix setups: the 7B main grid used bitsandbytes on a T4, while MetaTool 7B used MLX on a Mac, and the neutral-name and MetaTool 3B runs also used the Mac. These setups were not checked against each other, so small differences between them cannot be ruled out.
+
+The 50-answer parser check and the 50 near-miss labels were read by an AI assistant, not by a team member \todo{confirm or replace with a team member's labels before submitting}, and the 20 interchangeable pairs come from only 50 of 227 near-miss pairs. Our split into ``finding'' and ``choosing'' is inferred from changing the prompt, not from looking inside the model, and the three parts depend on the order of the steps and on how the oracle competitors are chosen. The similar lists and the retriever use the same embedding family, which may link them. Finally, we tested one benchmark, small instruct models from one family, and greedy decoding; we say nothing about larger or closed models, and we did not compare our MetaTool numbers with the original paper.
+
+\section{Conclusion and future work}
+On MetaTool, small Qwen2.5 models lose accuracy on long tool lists mainly because they must find one tool among many, not because the extra tools look alike. Our hypothesis that similarity matters more than count is rejected for 3B and inconclusive for 7B, and the conclusion survives neutral names, shuffled lists, scoring that accepts interchangeable tools. A retriever that passes five tools is a cheap fix, limited by its recall@5. Next we would run the 7B name-only and JSON grid, try larger and closed models, tune a retriever for recall@5, and get human labels for the near-miss errors. Code, data and logs are at \todo{repository URL}; \texttt{followup/README.md} explains how to reproduce the tables (seeds 1 and 2 for the lists, 42 for the test requests).
+
+\bibliographystyle{plainnat}
+{\footnotesize\setlength{\bibsep}{1pt}
+\bibliography{references}}
+
+\appendix
+\section*{Contributions}
+\textbf{Ala'A Ahmad Alsatari:} \todo{describe}. \textbf{Sharan Rohit Raj Natarajan:} \todo{confirm} the 3B grid with similar distractors and the retriever-filtered condition (Week 7); the 7B runs, MetaTool reproduction, contamination check and analysis scripts, written with Claude Code (an AI coding assistant) and checked by the team \todo{confirm}. \textbf{Leo Da Cunha Fonseca:} \todo{describe}.
+
+\end{document}
