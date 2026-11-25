@@ -1,0 +1,9 @@
+distractor_type,n_tools,helped,hurt,no_change,set_changed,n_lists,set_changed_pct
+random,5,0,0,398,0,398,0.0
+random,10,1,6,391,181,398,45.5
+random,20,2,2,394,243,398,61.1
+random,50,11,2,385,290,398,72.9
+similar,5,0,0,398,0,398,0.0
+similar,10,2,2,394,166,398,41.7
+similar,20,4,4,390,228,398,57.3
+similar,50,12,2,384,284,398,71.4

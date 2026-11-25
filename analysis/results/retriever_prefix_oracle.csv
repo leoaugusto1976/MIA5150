@@ -1,0 +1,7 @@
+distractor_type,n_tools,oracle_changed,n_lists,oracle_changed_pct
+random,10,180,398,45.2
+random,20,237,398,59.5
+random,50,282,398,70.9
+similar,10,162,398,40.7
+similar,20,224,398,56.3
+similar,50,284,398,71.4
