@@ -1,5 +1,7 @@
 # Follow-up experiments and analysis
 
+> **Note on paths.** The directory tree below describes this folder's `followup_package.zip` and the committed copy at `../updated_results/followup/`, not this folder itself. The runner scripts (`run.py`, `colab_run.py`, `common.py`) are inside the zip; `analyze.py`, which regenerates every table and figure, is at `../updated_results/followup/scripts/analyze.py`. For reproduction instructions start from the repository root `README.md`.
+
 Everything in this folder was added after the 3B grid (`../3B_grid/`). Nothing in the team's folders was changed.
 It completes the experiments the proposal planned but had not run, and the analysis for the report (`../report/`).
 
