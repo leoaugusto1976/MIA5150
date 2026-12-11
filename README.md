@@ -26,15 +26,32 @@ Name + description format, 95% paired-bootstrap intervals over 199 requests.
 
 ## Reproducing the results
 
-**Everything in the report can be regenerated from one notebook:**
-[`7B_grid/5_code_and_reproduction/MIA5150_followup_colab.ipynb`](7B_grid/5_code_and_reproduction/MIA5150_followup_colab.ipynb).
-Open it in Google Colab (free T4 is enough; the full grid is about 6.8 GPU-hours) and run the
-cells in order. It contains the experiment runners, the paired bootstrap, the decision rule, the
-decomposition, and the code that writes every CSV table and PNG figure used in the report.
+There are two notebooks, one per model. Both run on a free Colab T4; the two together are about
+6.8 GPU-hours. Run them in this order, because the 7B jobs are rebuilt from the candidate lists
+stored in the 3B result records, which is what makes the prompts identical rather than merely
+equivalent.
 
-If you only want the analysis and not the model runs, the per-prompt result files are already in
-the repository — skip the experiment cells and run the analysis cells against
-`3B_grid/results/qwen3b.jsonl` and `7B_grid/updated_results/`.
+**1. The 3B grid —**
+[`3B_grid/experiment_colab_3B_grid.ipynb`](3B_grid/experiment_colab_3B_grid.ipynb)
+
+Reproduces the whole 3B side end to end: it downloads MetaTool at the pinned commit, removes the
+duplicate and conflicting rows, samples the 199 test requests (seed 42), builds the nested
+candidate lists and the oracle lists, builds the padded block from `3B_grid/data/filler.txt`, ranks the
+tools with BGE-small for the retriever block, runs Qwen2.5-3B-Instruct over all four list sizes,
+both distractor types and all three schema formats, and writes `3B_grid/results/qwen3b.jsonl`.
+
+**2. The 7B runs and all the analysis —**
+[`7B_grid/5_code_and_reproduction/MIA5150_followup_colab.ipynb`](7B_grid/5_code_and_reproduction/MIA5150_followup_colab.ipynb)
+
+Runs Qwen2.5-7B-Instruct in 4-bit NF4 on the same lists, plus the MetaTool ordering reproduction
+and the coded-name contamination check. It then does the analysis for both models: the paired
+bootstrap, the decision rule, the decomposition, and the code that writes every CSV table and PNG
+figure used in the report. The same analysis is also available as a standalone script,
+[`7B_grid/updated_results/followup/scripts/analyze.py`](7B_grid/updated_results/followup/scripts/analyze.py).
+
+**To skip the model runs entirely:** every per-prompt result file is already committed, so you can
+run only the analysis cells (or `analyze.py`) against `3B_grid/results/qwen3b.jsonl` and
+`7B_grid/updated_results/followup/results/`.
 
 ### Random seeds
 
